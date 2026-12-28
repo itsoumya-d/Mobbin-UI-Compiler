@@ -1,6 +1,6 @@
 # Mobbin-UI-Compiler
 
-Reference-driven UI compiler for the five highest-value SaaS surfaces. It takes a
+Reference-driven UI compiler for six SaaS surfaces. It takes a
 surface definition (or PRD), queries a **Mobbin `search_screens`-style adapter**,
 extracts layout tokens and microcopy patterns, writes a local reference board,
 and emits React 19 + TypeScript + Tailwind component source.
@@ -34,7 +34,10 @@ Generated artifacts per surface:
 
 - `Component.tsx` — Tailwind component source with semantic landmarks and focus
   states.
-- `tokens.ts` — spacing, radius, density, primary role, and type scale.
+- `tokens.ts` — spacing, radius, density, primary role, and type scale. Each
+  component sets the `--primary` CSS variable its classes use from
+  `tokens.primary` on its root element, so change the colour there; a `--primary`
+  in your own stylesheet does not reach inside the component.
 - `README.md` — provenance and extracted rules.
 - `generated/.mobbin/<slug>.html` — self-contained reference board.
 - `generated/index.html` — gallery.
@@ -54,16 +57,19 @@ for a browser accessibility audit.
 
 ## Tests
 
-`npm test` — 10 tests:
+`npm test` — 20 tests:
 
 - adapter ranking and contract,
-- all five surfaces compile with boards/tokens/components,
+- all six surfaces compile with boards/tokens/components,
 - paywall CTA/price/em-dash/objection copy,
 - KYC stepper/pre-flight/trust badge,
 - dashboard keyboard hints and evidence drawer,
 - chat suggestions and citation drill-through,
 - billing usage meter and invoice ledger,
-- accessibility invariants across every component,
+- agent desktop SIP status and call controls,
+- accessibility invariants across every component, and the validator rules,
+- every CSS variable and token a component uses is defined, and no import is
+  unused,
 - fixture provenance labeling,
 - unknown surface fails closed.
 
