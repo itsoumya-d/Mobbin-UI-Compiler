@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 const BASE = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--primary)] motion-reduce:transition-none";
 
+// The classes read var(--primary); every template sets it on its root element.
+const ROOT_STYLE = 'style={{ "--primary": tokens.primary } as React.CSSProperties}';
+
 function tokenBlock(definition, extracted) {
   const { tokens } = extracted;
   return `export const tokens = {
@@ -33,7 +36,7 @@ import { tokens } from "./tokens";
 
 export function KycStepper() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2] px-6 py-12 text-[#161616]">
+    <main className="min-h-screen bg-[#F7F5F2] px-6 py-12 text-[#161616]" ${ROOT_STYLE}>
       <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 shadow-sm">
         <nav aria-label="Verification steps">
           <ol className="flex items-center gap-2" role="list">
@@ -85,7 +88,7 @@ const tiers = [
 
 export function TieredPaywall() {
   return (
-    <main className="min-h-screen bg-[#FBFAF8] px-6 py-14 text-[#161616]">
+    <main className="min-h-screen bg-[#FBFAF8] px-6 py-14 text-[#161616]" ${ROOT_STYLE}>
       <div className="mx-auto max-w-6xl">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#6B655D]">Pricing</p>
         <h1 className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight">Govern every agent workflow, from prototype to audit.</h1>
@@ -126,7 +129,7 @@ const rows = [
 
 export function KeyboardDashboard() {
   return (
-    <main className="min-h-screen bg-[#0B0C0E] text-[#E7E5E1]">
+    <main className="min-h-screen bg-[#0B0C0E] text-[#E7E5E1]" ${ROOT_STYLE}>
       <header className="flex items-center justify-between border-b border-white/10 px-6 py-4">
         <h1 className="text-sm font-semibold">Workflows</h1>
         <p className="text-xs text-[#9A9690]"><kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd> to search · <kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[11px]">J</kbd>/<kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[11px]">K</kbd> to move</p>
@@ -169,7 +172,7 @@ const suggestions = ["Summarize the migration risk", "Which invoices need review
 
 export function AgenticChat() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2] px-6 py-10 text-[#161616]">
+    <main className="min-h-screen bg-[#F7F5F2] px-6 py-10 text-[#161616]" ${ROOT_STYLE}>
       <div className="mx-auto max-w-3xl">
         <header className="flex items-center justify-between">
           <h1 className="text-sm font-semibold">Workspace assistant</h1>
@@ -213,7 +216,7 @@ const invoices = [
 
 export function UsageBillingLedger() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2] px-6 py-12 text-[#161616]">
+    <main className="min-h-screen bg-[#F7F5F2] px-6 py-12 text-[#161616]" ${ROOT_STYLE}>
       <div className="mx-auto max-w-4xl">
         <h1 className="text-3xl font-semibold tracking-tight">Billing</h1>
         <section aria-labelledby="usage" className="mt-6 rounded-2xl border border-[#E4E0DA] bg-white p-6">
@@ -256,7 +259,7 @@ import { tokens } from "./tokens";
 
 export function AgentTelephonyDesktop() {
   return (
-    <main className="min-h-screen bg-[#F4F5F7] px-4 py-8 text-[#172B4D]">
+    <main className="min-h-screen bg-[#F4F5F7] px-4 py-8 text-[#172B4D]" ${ROOT_STYLE}>
       <div className="mx-auto max-w-4xl space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#DFE1E6] bg-white p-4 shadow-sm">
           <div className="flex items-center gap-3">

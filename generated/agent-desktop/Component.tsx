@@ -14,7 +14,7 @@ import { tokens } from "./tokens";
 
 export function AgentTelephonyDesktop() {
   return (
-    <main className="min-h-screen bg-[#F4F5F7] px-4 py-8 text-[#172B4D]">
+    <main className="min-h-screen bg-[#F4F5F7] px-4 py-8 text-[#172B4D]" style={{ "--primary": tokens.primary } as React.CSSProperties}>
       <div className="mx-auto max-w-4xl space-y-6">
         <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#DFE1E6] bg-white p-4 shadow-sm">
           <div className="flex items-center gap-3">
