@@ -20,7 +20,7 @@ const rows = [
 
 export function KeyboardDashboard() {
   return (
-    <main className="min-h-screen bg-[#0B0C0E] text-[#E7E5E1]">
+    <main className="min-h-screen bg-[#0B0C0E] text-[#E7E5E1]" style={{ "--primary": tokens.primary } as React.CSSProperties}>
       <header className="flex items-center justify-between border-b border-white/10 px-6 py-4">
         <h1 className="text-sm font-semibold">Workflows</h1>
         <p className="text-xs text-[#9A9690]"><kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd> to search · <kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[11px]">J</kbd>/<kbd className="rounded border border-white/20 px-1.5 py-0.5 font-mono text-[11px]">K</kbd> to move</p>

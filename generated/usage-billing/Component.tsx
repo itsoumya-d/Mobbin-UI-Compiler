@@ -20,7 +20,7 @@ const invoices = [
 
 export function UsageBillingLedger() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2] px-6 py-12 text-[#161616]">
+    <main className="min-h-screen bg-[#F7F5F2] px-6 py-12 text-[#161616]" style={{ "--primary": tokens.primary } as React.CSSProperties}>
       <div className="mx-auto max-w-4xl">
         <h1 className="text-3xl font-semibold tracking-tight">Billing</h1>
         <section aria-labelledby="usage" className="mt-6 rounded-2xl border border-[#E4E0DA] bg-white p-6">

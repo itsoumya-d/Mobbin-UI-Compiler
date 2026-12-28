@@ -20,7 +20,7 @@ const tiers = [
 
 export function TieredPaywall() {
   return (
-    <main className="min-h-screen bg-[#FBFAF8] px-6 py-14 text-[#161616]">
+    <main className="min-h-screen bg-[#FBFAF8] px-6 py-14 text-[#161616]" style={{ "--primary": tokens.primary } as React.CSSProperties}>
       <div className="mx-auto max-w-6xl">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#6B655D]">Pricing</p>
         <h1 className="mt-3 max-w-2xl text-4xl font-semibold tracking-tight">Govern every agent workflow, from prototype to audit.</h1>

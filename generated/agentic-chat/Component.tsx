@@ -16,7 +16,7 @@ const suggestions = ["Summarize the migration risk", "Which invoices need review
 
 export function AgenticChat() {
   return (
-    <main className="min-h-screen bg-[#F7F5F2] px-6 py-10 text-[#161616]">
+    <main className="min-h-screen bg-[#F7F5F2] px-6 py-10 text-[#161616]" style={{ "--primary": tokens.primary } as React.CSSProperties}>
       <div className="mx-auto max-w-3xl">
         <header className="flex items-center justify-between">
           <h1 className="text-sm font-semibold">Workspace assistant</h1>
